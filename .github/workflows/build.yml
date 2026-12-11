@@ -8,7 +8,9 @@ on:
 
 jobs:
   windows:
-    runs-on: windows-latest
+    # Pinned: windows-latest now points at an image with VS 2026 only, and the
+    # generator below wants VS 2022.
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
 
