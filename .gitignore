@@ -1,0 +1,18 @@
+# 构建产物
+build/
+dist/
+
+# 运行时的本地文件：ini 里可能写真实 API key，会话是私人对话
+dist/*.ini
+*.ini
+!dsagent.ini.example
+dist/dsagent/
+sessions/
+
+# 编辑器 / 系统
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+desktop.ini

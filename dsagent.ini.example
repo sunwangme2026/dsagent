@@ -1,0 +1,38 @@
+; dsagent 示例配置：复制到 dsagent.exe 同目录并改名 dsagent.ini
+;
+; 只需要改三样东西：ApiKey（或用环境变量 DEEPSEEK_API_KEY）、WorkspaceRoot、以及按需的 Shell。
+; 不要把真实 key 提交进仓库。
+
+; API key 优先取环境变量（名字见 ApiKeyEnv），找不到再读用户级环境变量，
+; 最后才用本文件里的 ApiKey。不要把真实 key 提交进仓库。
+
+[Api]
+BaseUrl        = https://api.deepseek.com
+Model          = deepseek-flash
+ApiKeyEnv      = DEEPSEEK_API_KEY
+; ApiKey       = sk-...        ; 仅当没有环境变量时使用
+TimeoutSeconds = 120
+
+; 思考模式（官方默认开；不需要思维链就设 Thinking = 0）
+Thinking        = 1
+ReasoningEffort = high          ; low / high / max
+
+[Agent]
+MaxSteps        = 8
+MaxContextChars = 60000
+SystemPrompt    = 你是一个基于 DeepSeek 的智能助手，也是这个仓库里的编码助手（coding agent）。回答用中文。工作方式：先用 ls/find/grep/read 读代码，再改；改动优先用 edit 做精确替换，避免整文件覆盖；需要跑构建或测试就用 bash 工具。改完说明改了哪个文件、为什么。
+
+[Tools]
+; 工具按 Pi 的七个来：read / write / edit / bash / grep / find / ls
+; 写文件和执行命令默认开放（AllowWrite / AllowExec = 1），不弹确认
+; WorkspaceRoot  = D:\your\repo      ; 不填则用 exe 所在目录
+AllowWrite     = 1
+AllowExec      = 1
+MaxReadLines   = 400
+MaxOutputBytes = 65536
+ShellTimeoutMs = 30000
+
+; bash 工具用哪个 shell：auto（默认，先找 bash，找不到用 cmd）/ bash / cmd
+; 没有 bash 时装 Git for Windows（自带 bash），或用 ShellPath 指定：
+; ShellPath    = C:\Program Files\Git\bin\bash.exe
+Shell           = auto
