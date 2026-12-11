@@ -75,3 +75,26 @@ add_custom_command(TARGET dsagent POST_BUILD
         "${CMAKE_SOURCE_DIR}/dsagent.ini.example"
         "$<TARGET_FILE_DIR:dsagent>/dsagent.ini.example"
 )
+
+# ---- tests -----------------------------------------------------------------
+option(DSAGENT_BUILD_TESTS "Build the agent-layer tests" ON)
+if(DSAGENT_BUILD_TESTS)
+    add_library(doctest INTERFACE)
+    target_include_directories(doctest INTERFACE "${CMAKE_SOURCE_DIR}/third_party/doctest")
+
+    file(GLOB DSAGENT_TEST_SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/tests/test_*.cpp")
+    add_executable(dsagent_tests
+        tests/doctest_agent_main.cpp
+        ${DSAGENT_TEST_SOURCES}
+    )
+    target_link_libraries(dsagent_tests PRIVATE dsagent_core doctest)
+    if(MSVC)
+        target_compile_options(dsagent_tests PRIVATE /std:c++20 /utf-8)
+    endif()
+    set_target_properties(dsagent_tests PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/dist"
+    )
+
+    enable_testing()
+    add_test(NAME dsagent_tests COMMAND dsagent_tests)
+endif()

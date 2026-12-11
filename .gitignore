@@ -16,3 +16,6 @@ sessions/
 *.suo
 Thumbs.db
 desktop.ini
+
+# CI 工作流需要带 workflow 权限的 token 才能推；文件留在本地，用网页上传
+.github/workflows/
